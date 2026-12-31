@@ -18,6 +18,10 @@ export {
   tightenFilePermissions,
   writeSecretFile,
 } from './secure-temp/secure-temp.js'
+export {
+  SECRET_RENEWAL_INTERVAL_MS,
+  writeRenewedSecretFile,
+} from './secure-temp/renewed-secret-file.js'
 export { EnvironmentVariableHelper } from './environment-variables/environment-variables.js'
 export {
   maskSecretLines,
