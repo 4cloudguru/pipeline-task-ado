@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/4cloudguru/pipeline-task-ado/compare/v0.11.1...v0.12.0) (2026-12-31)
+
+
+### Features
+
+* renew a sign-in token file while a command runs ([#130](https://github.com/4cloudguru/pipeline-task-ado/issues/130)) ([844fd9b](https://github.com/4cloudguru/pipeline-task-ado/commit/844fd9b588acfd3c9838dba1ecdd35af8260573f))
+
 ## [0.11.1](https://github.com/4cloudguru/pipeline-task-ado/compare/v0.11.0...v0.11.1) (2026-09-09)
 
 
