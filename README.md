@@ -60,6 +60,23 @@ is proven on something harmless before anything security-bearing moves:
       bearer credential to it; `azure-pipelines-packer`'s copy only checks the
       URL scheme is `https:` and is missing that allowlist check.
 
+## Token files for long commands
+
+A cloud SDK that signs in with a token file reads it again when its session ends,
+usually after one hour. An Azure DevOps ID token is valid for a few minutes, so by
+then the file has to hold a newer one. `writeRenewedSecretFile` writes the file and
+replaces its content every two minutes until the file is deleted:
+
+```ts
+const tokenFile = path.join(tempDir, `aws-oidc-token-${randomUUID()}.jwt`)
+await writeRenewedSecretFile(tokenFile, () => generateIdToken(serviceConnection))
+// The cleanup of the step deletes tokenFile. That also ends the renewal.
+```
+
+The request is a callback so that `generateIdToken` stays a call in the consumer's
+own source, where its gates look for it (see the next section), and so that it can
+exchange the ID token for another one first, as OCI needs.
+
 ## A warning to anyone moving a module here
 
 Several consumer gates scan **in-repo source** — `check-proxy-parity.js`,
